@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grain-opacity: 0.05;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base-900 text-ink antialiased;
+    font-feature-settings: "ss01", "cv05", "tnum";
+  }
+
+  /* Monospace numerals everywhere readouts live */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(61, 214, 232, 0.25);
+    color: #eaf6f9;
+  }
+
+  /* Custom thin scrollbar to match console aesthetic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05060a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2435;
+    border: 2px solid #05060a;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e3c57;
+  }
+}
+
+@layer components {
+  .label-tele {
+    @apply font-mono text-2xs uppercase tracking-tele text-ink-faint;
+  }
+
+  .hairline {
+    @apply border-grid-line;
+  }
+
+  /* Coordinate grid background — used as an overlay layer */
+  .coord-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(34, 45, 66, 0.5) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(34, 45, 66, 0.5) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .coord-grid-fine {
+    background-image: linear-gradient(
+        to right,
+        rgba(34, 45, 66, 0.35) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(34, 45, 66, 0.35) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* Film-grain / sensor-noise texture via SVG fractal noise */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .panel {
+    @apply relative border border-grid-line bg-base-panel/70 backdrop-blur-[2px];
+  }
+}
+
+/* Reduced-motion: kill the expensive loops */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,247 @@
+// All data here is fabricated and illustrative only. No real measurements.
+
+// --- Product 1: sample property risk score card ---
+export type SubScore = {
+  key: string;
+  label: string;
+  caption: string;
+  value: number; // 0-100, higher = higher risk
+  ramp: "thermal" | "ndvi" | "defo" | "signal";
+};
+
+export const SAMPLE_PROPERTY = {
+  id: "BLR-WF-0481",
+  label: "3BHK · Whitefield, Bengaluru",
+  lat: 12.9698,
+  lon: 77.7499,
+  composite: 62, // 0-100 risk index
+  band: "ELEVATED",
+  revisit: "SENTINEL-1 · VV/VH · 12-day revisit",
+};
+
+export const SUB_SCORES: SubScore[] = [
+  {
+    key: "flood",
+    label: "Flood / water-logging",
+    caption: "SAR waterlogging freq · 4 monsoons",
+    value: 74,
+    ramp: "defo",
+  },
+  {
+    key: "heat",
+    label: "Urban heat",
+    caption: "LST anomaly vs city mean",
+    value: 68,
+    ramp: "thermal",
+  },
+  {
+    key: "green",
+    label: "Green cover deficit",
+    caption: "NDVI 500m catchment",
+    value: 41,
+    ramp: "ndvi",
+  },
+  {
+    key: "infra",
+    label: "Infrastructure quality",
+    caption: "VLM street-level signals",
+    value: 57,
+    ramp: "signal",
+  },
+  {
+    key: "construction",
+    label: "Construction reliability",
+    caption: "optical/SAR change history",
+    value: 35,
+    ramp: "signal",
+  },
+  {
+    key: "stability",
+    label: "Building stability",
+    caption: "per-building InSAR · premium",
+    value: 22,
+    ramp: "defo",
+  },
+];
+
+// --- Product 2: deformation time-series (mm displacement vs time) ---
+export type DefoPoint = {
+  t: string; // ISO-ish month label
+  idx: number;
+  disp: number; // cumulative mm (negative = subsidence)
+  lo: number;
+  hi: number;
+};
+
+// Deterministic pseudo-series so SSR/CSR match (no Math.random at render).
+function seedSeries(): DefoPoint[] {
+  const months = [
+    "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06",
+    "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12",
+    "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06",
+    "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12",
+  ];
+  const pts: DefoPoint[] = [];
+  let disp = 0;
+  for (let i = 0; i < months.length; i++) {
+    // accelerating subsidence with seasonal wobble (deterministic)
+    const trend = -0.18 * i - 0.011 * i * i;
+    const seasonal = 1.6 * Math.sin((i / 12) * Math.PI * 2);
+    const wobble = 0.9 * Math.sin(i * 1.7) * Math.cos(i * 0.6);
+    disp = trend + seasonal + wobble;
+    const ci = 1.2 + 0.05 * i;
+    pts.push({
+      t: months[i],
+      idx: i,
+      disp: +disp.toFixed(2),
+      lo: +(disp - ci).toFixed(2),
+      hi: +(disp + ci).toFixed(2),
+    });
+  }
+  return pts;
+}
+
+export const DEFO_SERIES = seedSeries();
+
+export const DEFO_META = {
+  assetId: "TSF-07 · NE crest",
+  lat: -23.198,
+  lon: -46.541,
+  velocity: -8.4, // mm/yr
+  threshold: -18, // early-warning displacement threshold (mm)
+  stack: "SENTINEL-1 · 247 scenes · PSI",
+  lastUpdate: "2025-12-30",
+};
+
+// --- Instrument cards ---
+export type Instrument = {
+  tier: string;
+  name: string;
+  sensor: string;
+  specs: { k: string; v: string }[];
+  detail: string;
+  accent: "signal" | "thermal" | "ndvi" | "defo" | "phase";
+};
+
+export const PRODUCT1_INSTRUMENTS: Instrument[] = [
+  {
+    tier: "SATELLITE · SAR",
+    name: "Waterlogging frequency",
+    sensor: "Sentinel-1 C-band",
+    specs: [
+      { k: "POL", v: "VV / VH" },
+      { k: "REVISIT", v: "12 d" },
+      { k: "STACK", v: "multi-monsoon" },
+    ],
+    detail:
+      "Coherence + backscatter change across monsoon cycles flags chronic standing-water footprints that optical misses under cloud.",
+    accent: "defo",
+  },
+  {
+    tier: "SATELLITE · THERMAL",
+    name: "Urban heat & green cover",
+    sensor: "Landsat / ECOSTRESS · LST + NDVI",
+    specs: [
+      { k: "BANDS", v: "TIR + NIR/RED" },
+      { k: "LST", v: "70 m" },
+      { k: "INDEX", v: "NDVI" },
+    ],
+    detail:
+      "Land-surface temperature anomaly and canopy index per parcel — quantifies heat load and the green buffer around it.",
+    accent: "thermal",
+  },
+  {
+    tier: "SATELLITE · CHANGE",
+    name: "Construction progress",
+    sensor: "Optical / SAR change detection",
+    specs: [
+      { k: "MODE", v: "bi-temporal" },
+      { k: "HISTORY", v: "5 yr" },
+      { k: "OUT", v: "build timeline" },
+    ],
+    detail:
+      "Reconstructs the build sequence and post-completion edits to score construction reliability and unpermitted change.",
+    accent: "signal",
+  },
+  {
+    tier: "STREET-LEVEL · VLM",
+    name: "Ground-truth signals",
+    sensor: "VLM over Maps / Street View",
+    specs: [
+      { k: "CUES", v: "drains · roads" },
+      { k: "CUES", v: "garbage" },
+      { k: "GEOM", v: "frontage" },
+    ],
+    detail:
+      "A vision-language model reads open drains, garbage accumulation and road surface condition the satellite can't resolve.",
+    accent: "ndvi",
+  },
+  {
+    tier: "PREMIUM · INSAR",
+    name: "Per-building settlement",
+    sensor: "Differential InSAR · PSI",
+    specs: [
+      { k: "PREC", v: "mm-scale" },
+      { k: "OUT", v: "tilt / settle" },
+      { k: "GRADE", v: "premium" },
+    ],
+    detail:
+      "Per-structure differential settlement and tilt rate — the defensible signal that separates a sound build from a sinking one.",
+    accent: "phase",
+  },
+];
+
+export const PRODUCT2_INSTRUMENTS: Instrument[] = [
+  {
+    tier: "ACQUISITION",
+    name: "PSI / SBAS time-series",
+    sensor: "Sentinel-1 (+NISAR)",
+    specs: [
+      { k: "METHOD", v: "PSI · SBAS" },
+      { k: "REVISIT", v: "6–12 d" },
+      { k: "L-BAND", v: "NISAR" },
+    ],
+    detail:
+      "Persistent-scatterer and small-baseline stacks fuse hundreds of scenes into a dense displacement field over the asset.",
+    accent: "signal",
+  },
+  {
+    tier: "INVERSION",
+    name: "MintPy inversion core",
+    sensor: "Network inversion",
+    specs: [
+      { k: "ENGINE", v: "MintPy" },
+      { k: "SOLVE", v: "L2 / L1" },
+      { k: "OUT", v: "velocity field" },
+    ],
+    detail:
+      "Phase-unwrapped network inversion produces cumulative displacement and a per-pixel velocity field with error propagation.",
+    accent: "defo",
+  },
+  {
+    tier: "CORRECTION",
+    name: "Tropospheric correction",
+    sensor: "ERA5 weather reanalysis",
+    specs: [
+      { k: "MODEL", v: "ERA5" },
+      { k: "STRAT", v: "wet + dry" },
+      { k: "GRID", v: "0.25°" },
+    ],
+    detail:
+      "ERA5-driven atmospheric delay removal strips weather artefacts so the residual is deformation, not water vapour.",
+    accent: "ndvi",
+  },
+  {
+    tier: "DIAGNOSTICS",
+    name: "Robustness suite",
+    sensor: "Sensitivity & robust stats",
+    specs: [
+      { k: "REF-PT", v: "sensitivity" },
+      { k: "SPATIAL", v: "concentration" },
+      { k: "STATS", v: "robust" },
+    ],
+    detail:
+      "Reference-point sensitivity, spatial-concentration tests and robust statistics certify the signal is real, not an artefact.",
+    accent: "phase",
+  },
+];

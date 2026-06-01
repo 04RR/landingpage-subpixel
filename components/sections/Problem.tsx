@@ -56,7 +56,7 @@ export default function Problem() {
 
         <Reveal delay={0.1}>
           <p className="mt-10 max-w-2xl text-pretty font-mono text-sm leading-relaxed text-ink-faint">
-            <span className="text-signal">→</span> SubPixelAI closes it with a
+            <span className="text-signal">→</span> SubpixelAI closes it with a
             measured, time-stamped, re-runnable signal — the same physics that
             powers national EO programs, pointed at the decision.
           </p>

@@ -1,6 +1,6 @@
-# SubPixelAI — Landing Page
+# SubpixelAI — Landing Page
 
-Marketing site for SubPixelAI: Earth-observation risk intelligence. Two products —
+Marketing site for SubpixelAI: Earth-observation risk intelligence. Two products —
 Property Risk Intelligence and Ground Deformation Monitoring.
 
 Single-page, dark "ground-station console" aesthetic with a generative SAR /

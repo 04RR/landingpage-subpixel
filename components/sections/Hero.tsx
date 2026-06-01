@@ -105,7 +105,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink-dim sm:text-lg">
-            SubPixelAI turns satellite and street-level imagery into{" "}
+            SubpixelAI turns satellite and street-level imagery into{" "}
             <span className="text-ink">auditable risk signals</span> — chronic
             flood, urban heat, and mm-scale ground deformation, measured instead
             of attested.

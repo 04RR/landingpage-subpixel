@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const sans = Inter({
@@ -16,9 +17,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getsubpixel.com"),
-  title: "SubPixelAI — Measured risk from orbit",
+  title: "SubpixelAI — Measured risk from orbit",
   description:
-    "SubPixelAI turns satellite and street-level imagery into auditable risk signals. Property risk intelligence and mm-scale ground-deformation monitoring.",
+    "SubpixelAI turns satellite and street-level imagery into auditable risk signals. Property risk intelligence and mm-scale ground-deformation monitoring.",
   keywords: [
     "Earth observation",
     "InSAR",
@@ -29,10 +30,18 @@ export const metadata: Metadata = {
     "property risk",
   ],
   openGraph: {
-    title: "SubPixelAI — Measured risk from orbit",
+    title: "SubpixelAI — Measured risk from orbit",
     description:
       "Auditable risk signals from satellite + street-level imagery.",
     type: "website",
+    url: "https://getsubpixel.com",
+    siteName: "SubpixelAI",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SubpixelAI — Measured risk from orbit",
+    description:
+      "Auditable risk signals from satellite + street-level imagery.",
   },
 };
 
@@ -49,7 +58,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

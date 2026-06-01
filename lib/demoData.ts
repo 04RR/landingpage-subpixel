@@ -10,8 +10,8 @@ export type SubScore = {
 };
 
 export const SAMPLE_PROPERTY = {
-  id: "BLR-WF-0481",
-  label: "3BHK · Whitefield, Bengaluru",
+  id: "PRX-0481",
+  label: "3-bed · Sample residential parcel",
   lat: 12.9698,
   lon: 77.7499,
   composite: 62, // 0-100 risk index

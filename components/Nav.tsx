@@ -22,7 +22,7 @@ function Wordmark() {
         </svg>
       </span>
       <span className="font-mono text-sm font-medium tracking-wide text-ink">
-        Sub<span className="text-signal">Pixel</span>AI
+        Sub<span className="text-signal">pixel</span>AI
       </span>
     </a>
   );

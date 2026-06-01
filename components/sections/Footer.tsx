@@ -42,7 +42,7 @@ export default function Footer() {
           <Reveal delay={0.15}>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="mailto:rohit@getsubpixel.com,shreyas@getsubpixel.com?subject=Request%20access%20%E2%80%94%20SubPixelAI"
+                href="mailto:rohit@getsubpixel.com,shreyas@getsubpixel.com?subject=Request%20access%20%E2%80%94%20SubpixelAI"
                 className="group inline-flex items-center gap-2.5 border border-signal/50 bg-signal/10 px-7 py-3.5 font-mono text-xs uppercase tracking-tele text-signal transition-colors hover:bg-signal/20"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_8px_2px_rgba(61,214,232,0.6)]" />
@@ -70,7 +70,7 @@ export default function Footer() {
             </svg>
             <div>
               <div className="font-mono text-sm font-medium tracking-wide text-ink">
-                Sub<span className="text-signal">Pixel</span>AI
+                Sub<span className="text-signal">pixel</span>AI
               </div>
               <div className="font-mono text-2xs tracking-tele text-ink-ghost">
                 MEASURED RISK FROM ORBIT
@@ -93,11 +93,22 @@ export default function Footer() {
                 {l.label}
               </a>
             ))}
+            <a
+              href="https://www.linkedin.com/company/subpixel-ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SubpixelAI on LinkedIn"
+              className="grid h-7 w-7 place-items-center border border-grid-line text-ink-faint transition-colors hover:border-signal/50 hover:text-signal"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+                <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.78v2.19h.07c.67-1.2 2.3-2.46 4.73-2.46C22.4 7.73 24 10.28 24 14.6V24h-5v-8.4c0-2-.04-4.58-2.79-4.58-2.8 0-3.23 2.18-3.23 4.43V24h-5V8z" />
+              </svg>
+            </a>
           </nav>
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-grid-soft pt-6 font-mono text-2xs tracking-tele text-ink-ghost sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} SUBPIXELAI · ALL FIGURES ON THIS PAGE ARE FABRICATED DEMO DATA</span>
+          <span>© 2026 SubpixelAI · ALL FIGURES ON THIS PAGE ARE FABRICATED DEMO DATA</span>
           <LatLon lat={1.3521} lon={103.8198} />
         </div>
       </div>

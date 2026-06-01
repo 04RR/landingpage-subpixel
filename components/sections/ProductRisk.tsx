@@ -35,8 +35,7 @@ export default function ProductRisk() {
           title={
             <>
               An objective pre-purchase risk score for{" "}
-              <span className="text-thermal-400">any home</span> in India &
-              Singapore.
+              <span className="text-thermal-400">any home</span>, anywhere.
             </>
           }
           intro="Built from satellites and street-level imagery instead of broker assurances. One auditable index, decomposed into the exposures that actually move value."

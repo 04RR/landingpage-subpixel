@@ -23,7 +23,7 @@ const LAYERS = [
   {
     n: "L2",
     t: "Per-building deformation",
-    sub: "differential InSAR · PSI",
+    sub: "differential InSAR",
     d: "mm-scale settlement and tilt per structure — the hard, defensible signal competitors can't cheaply replicate. The layer that compounds.",
     moat: "Defensibility",
     accent: "text-defo-subside2",

@@ -109,7 +109,7 @@ export const DEFO_META = {
   lon: -46.541,
   velocity: -8.4, // mm/yr
   threshold: -18, // early-warning displacement threshold (mm)
-  stack: "SENTINEL-1 · 247 scenes · PSI",
+  stack: "SENTINEL-1 · 247 PASSES · MM-SCALE",
   lastUpdate: "2025-12-30",
 };
 
@@ -179,7 +179,7 @@ export const PRODUCT1_INSTRUMENTS: Instrument[] = [
   {
     tier: "PREMIUM · INSAR",
     name: "Per-building settlement",
-    sensor: "Differential InSAR · PSI",
+    sensor: "Differential InSAR",
     specs: [
       { k: "PREC", v: "mm-scale" },
       { k: "OUT", v: "tilt / settle" },
@@ -194,54 +194,54 @@ export const PRODUCT1_INSTRUMENTS: Instrument[] = [
 export const PRODUCT2_INSTRUMENTS: Instrument[] = [
   {
     tier: "ACQUISITION",
-    name: "PSI / SBAS time-series",
-    sensor: "Sentinel-1 (+NISAR)",
+    name: "Dense radar time-series",
+    sensor: "Radar satellite stack",
     specs: [
-      { k: "METHOD", v: "PSI · SBAS" },
+      { k: "PRECISION", v: "mm-scale" },
       { k: "REVISIT", v: "6–12 d" },
-      { k: "L-BAND", v: "NISAR" },
+      { k: "HISTORY", v: "multi-year" },
     ],
     detail:
-      "Persistent-scatterer and small-baseline stacks fuse hundreds of scenes into a dense displacement field over the asset.",
+      "Hundreds of radar passes are fused into one dense, millimetre-precise map of how every point on the asset is moving over time.",
     accent: "signal",
   },
   {
-    tier: "INVERSION",
-    name: "MintPy inversion core",
-    sensor: "Network inversion",
+    tier: "ANALYSIS",
+    name: "Cumulative displacement",
+    sensor: "Velocity & trend",
     specs: [
-      { k: "ENGINE", v: "MintPy" },
-      { k: "SOLVE", v: "L2 / L1" },
-      { k: "OUT", v: "velocity field" },
+      { k: "OUTPUT", v: "velocity" },
+      { k: "GRID", v: "per-point" },
+      { k: "ERROR", v: "bounded" },
     ],
     detail:
-      "Phase-unwrapped network inversion produces cumulative displacement and a per-pixel velocity field with error propagation.",
+      "Every point gets a movement history and a yearly velocity with a confidence band — so trend and acceleration are visible, not just a snapshot.",
     accent: "defo",
   },
   {
     tier: "CORRECTION",
-    name: "Tropospheric correction",
-    sensor: "ERA5 weather reanalysis",
+    name: "Weather & noise removal",
+    sensor: "Atmospheric correction",
     specs: [
-      { k: "MODEL", v: "ERA5" },
-      { k: "STRAT", v: "wet + dry" },
-      { k: "GRID", v: "0.25°" },
+      { k: "REMOVES", v: "weather" },
+      { k: "ISOLATES", v: "ground" },
+      { k: "OUTPUT", v: "clean signal" },
     ],
     detail:
-      "ERA5-driven atmospheric delay removal strips weather artefacts so the residual is deformation, not water vapour.",
+      "Atmospheric and weather distortions are modelled out, so what remains is genuine ground movement — not water vapour mistaken for motion.",
     accent: "ndvi",
   },
   {
     tier: "DIAGNOSTICS",
-    name: "Robustness suite",
-    sensor: "Sensitivity & robust stats",
+    name: "Robustness checks",
+    sensor: "Confidence & validation",
     specs: [
       { k: "REF-PT", v: "sensitivity" },
-      { k: "SPATIAL", v: "concentration" },
+      { k: "SPATIAL", v: "consistency" },
       { k: "STATS", v: "robust" },
     ],
     detail:
-      "Reference-point sensitivity, spatial-concentration tests and robust statistics certify the signal is real, not an artefact.",
+      "Sensitivity and consistency tests certify each signal is real ground movement, not a processing artefact — so figures hold up under scrutiny.",
     accent: "phase",
   },
 ];

@@ -6,7 +6,7 @@ import { LatLon, Telemetry } from "../ui";
 
 const TELE_LINES = [
   "SENTINEL-1 · VV/VH · 12-DAY REVISIT",
-  "INSAR PSI · MINTPY · ERA5 CORR",
+  "INSAR · MM-SCALE · MULTI-YEAR STACK",
   "LST/NDVI · LANDSAT · ECOSTRESS",
 ];
 
